@@ -165,6 +165,7 @@
 
             box-sizing: content-box;
             padding-inline: var(--center-padding);
+            inline-size: calc(100% - (var(--center-padding) * 2));
             max-inline-size: var(--center-max-inline-size);
             margin-inline: auto;
         }
