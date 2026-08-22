@@ -44,123 +44,105 @@ date: 2026-07-03
 </p>
 <div layout-box>
     <pre>:root {
-    --brand: <span data-text="$_brand"></span>;
-    --color-degrees: <span data-text="$_colorDegrees"></span>;
+  --brand: <span data-text="$_brand"></span>;
+  --color-degrees: <span data-text="$_colorDegrees"></span>;
 
-    --padding: <span data-text="$_padding > 0 ? 'var(--size-' + $_padding + ')' : 0"></span>;
-    --sidebar-padding: <span data-text="$_sidebarPadding > 0 ? 'var(--size-' + $_sidebarPadding + ')' : 0"></span>;
-    --box-padding: <span data-text="$_boxPadding > 0 ? 'var(--size-' + $_boxPadding + ')' : 0"></span>;
+  --sidebar-padding: <span data-text="$_sidebarPadding > 0 ? 'var(--size-' + $_sidebarPadding + ')' : 0"></span>;
+  --box-padding: <span data-text="$_boxPadding > 0 ? 'var(--size-' + $_boxPadding + ')' : 0"></span>;
+  --center-padding: <span data-text="$_centerPadding > 0 ? 'var(--size-' + $_centerPadding + ')' : 0"></span>;
 }</pre>
 </div>
 <p>
     Change the settings below to update the CSS variables above.
 </p>
-<div layout-box layout-grid data-style="{
-    '--padding': $_padding > 0 ? 'var(--size-' + $_padding + ')' : 0,
+<div data-style="{
     '--sidebar-padding': $_sidebarPadding > 0 ? 'var(--size-' + $_sidebarPadding + ')' : 0,
-    '--box-padding': ($_boxPadding > 0 ? 'var(--size-' + $_boxPadding + ')' : 0)
+    '--box-padding': ($_boxPadding > 0 ? 'var(--size-' + $_boxPadding + ')' : 0),
+    '--center-padding': ($_centerPadding > 0 ? 'var(--size-' + $_centerPadding + ')' : 0)
 }">
-    <fieldset>
-        <legend>Colors</legend>
-        <div layout-stack>
+    <div layout-sidebar layout-stack>
+        <h4 class="text-1">Colors</h4>
+        <div>
             <div>
-                <div>
-                    <label for="brand">--brand</label>
-                </div>
-                <div>
-                    <input name="color" id="brand" type="color" class="w-full" data-bind:_brand
-                        data-on:change="localStorage.setItem('brand-color', $_brand)">
-                </div>
+                <label for="brand">--brand</label>
             </div>
             <div>
-                <div>
-                    <label for="color-degrees">--color-degrees</label>
-                </div>
-                <div>
-                    <input name="degrees" id="color-degrees" type="range" min="0" max="180" step="5" class="w-full"
-                        data-bind:_color-degrees data-on:change="localStorage.setItem('color-degrees', $_colorDegrees)">
-                </div>
+                <input name="color" id="brand" type="color" class="w-full" data-bind:_brand
+                    data-on:change="localStorage.setItem('brand-color', $_brand)">
+            </div>
+        </div>
+        <div>
+            <div>
+                <label for="color-degrees">--color-degrees</label>
             </div>
             <div>
-                <button class="w-full primary" data-on:click="
+                <input name="degrees" id="color-degrees" type="range" min="0" max="180" step="5" class="w-full"
+                    data-bind:_color-degrees data-on:change="localStorage.setItem('color-degrees', $_colorDegrees)">
+            </div>
+        </div>
+        <div>
+            <button class="w-full primary" data-on:click="
                     $_brand = '#238fff';
                     localStorage.removeItem('brand-color');
                     $_colorDegrees = 35; 
                     localStorage.removeItem('color-degrees');">
-                    Reset
-                </button>
+                Reset
+            </button>
+        </div>
+        <div layout-stack="gap-0" class="p-2">
+            <div layout-cluster="gap-0">
+                <div layout-frame="square" style="width: 16%; background-color: var(--primary-1);"></div>
+                <div layout-frame="square" style="width: 16%; background-color: var(--primary-2);"></div>
+                <div layout-frame="square" style="width: 16%; background-color: var(--primary-3);"></div>
+                <div layout-frame="square" style="width: 16%; background-color: var(--primary-4);"></div>
+                <div layout-frame="square" style="width: 16%; background-color: var(--primary-5);"></div>
+                <div layout-frame="square" style="width: 16%; background-color: var(--primary-6);"></div>
             </div>
-            <div layout-stack="gap-0" class="p-2">
-                <div layout-cluster="gap-0">
-                    <div layout-frame="square" style="width: 16%; background-color: var(--primary-1);"></div>
-                    <div layout-frame="square" style="width: 16%; background-color: var(--primary-2);"></div>
-                    <div layout-frame="square" style="width: 16%; background-color: var(--primary-3);"></div>
-                    <div layout-frame="square" style="width: 16%; background-color: var(--primary-4);"></div>
-                    <div layout-frame="square" style="width: 16%; background-color: var(--primary-5);"></div>
-                    <div layout-frame="square" style="width: 16%; background-color: var(--primary-6);"></div>
-                </div>
-                <div layout-cluster="gap-0">
-                    <div layout-frame="square" style="width: 16%; background-color: var(--secondary-1);"></div>
-                    <div layout-frame="square" style="width: 16%; background-color: var(--secondary-2);"></div>
-                    <div layout-frame="square" style="width: 16%; background-color: var(--secondary-3);"></div>
-                    <div layout-frame="square" style="width: 16%; background-color: var(--secondary-4);"></div>
-                    <div layout-frame="square" style="width: 16%; background-color: var(--secondary-5);"></div>
-                    <div layout-frame="square" style="width: 16%; background-color: var(--secondary-6);"></div>
-                </div>
-                <div layout-cluster="gap-0">
-                    <div layout-frame="square" style="width: 16%; background-color: var(--tertiary-1);"></div>
-                    <div layout-frame="square" style="width: 16%; background-color: var(--tertiary-2);"></div>
-                    <div layout-frame="square" style="width: 16%; background-color: var(--tertiary-3);"></div>
-                    <div layout-frame="square" style="width: 16%; background-color: var(--tertiary-4);"></div>
-                    <div layout-frame="square" style="width: 16%; background-color: var(--tertiary-5);"></div>
-                    <div layout-frame="square" style="width: 16%; background-color: var(--tertiary-6);"></div>
-                </div>
-                <div layout-cluster="gap-0">
-                    <div layout-frame="square" style="width: 16%; background-color: var(--contrast-1);"></div>
-                    <div layout-frame="square" style="width: 16%; background-color: var(--contrast-2);"></div>
-                    <div layout-frame="square" style="width: 16%; background-color: var(--contrast-3);"></div>
-                    <div layout-frame="square" style="width: 16%; background-color: var(--contrast-4);"></div>
-                    <div layout-frame="square" style="width: 16%; background-color: var(--contrast-5);"></div>
-                    <div layout-frame="square" style="width: 16%; background-color: var(--contrast-6);"></div>
-                </div>
-                <div layout-cluster="gap-0">
-                    <div layout-frame="square" style="width: 16%; background-color: var(--neutral-1);"></div>
-                    <div layout-frame="square" style="width: 16%; background-color: var(--neutral-2);"></div>
-                    <div layout-frame="square" style="width: 16%; background-color: var(--neutral-3);"></div>
-                    <div layout-frame="square" style="width: 16%; background-color: var(--neutral-4);"></div>
-                    <div layout-frame="square" style="width: 16%; background-color: var(--neutral-5);"></div>
-                    <div layout-frame="square" style="width: 16%; background-color: var(--neutral-6);"></div>
-                </div>
+            <div layout-cluster="gap-0">
+                <div layout-frame="square" style="width: 16%; background-color: var(--secondary-1);"></div>
+                <div layout-frame="square" style="width: 16%; background-color: var(--secondary-2);"></div>
+                <div layout-frame="square" style="width: 16%; background-color: var(--secondary-3);"></div>
+                <div layout-frame="square" style="width: 16%; background-color: var(--secondary-4);"></div>
+                <div layout-frame="square" style="width: 16%; background-color: var(--secondary-5);"></div>
+                <div layout-frame="square" style="width: 16%; background-color: var(--secondary-6);"></div>
+            </div>
+            <div layout-cluster="gap-0">
+                <div layout-frame="square" style="width: 16%; background-color: var(--tertiary-1);"></div>
+                <div layout-frame="square" style="width: 16%; background-color: var(--tertiary-2);"></div>
+                <div layout-frame="square" style="width: 16%; background-color: var(--tertiary-3);"></div>
+                <div layout-frame="square" style="width: 16%; background-color: var(--tertiary-4);"></div>
+                <div layout-frame="square" style="width: 16%; background-color: var(--tertiary-5);"></div>
+                <div layout-frame="square" style="width: 16%; background-color: var(--tertiary-6);"></div>
+            </div>
+            <div layout-cluster="gap-0">
+                <div layout-frame="square" style="width: 16%; background-color: var(--contrast-1);"></div>
+                <div layout-frame="square" style="width: 16%; background-color: var(--contrast-2);"></div>
+                <div layout-frame="square" style="width: 16%; background-color: var(--contrast-3);"></div>
+                <div layout-frame="square" style="width: 16%; background-color: var(--contrast-4);"></div>
+                <div layout-frame="square" style="width: 16%; background-color: var(--contrast-5);"></div>
+                <div layout-frame="square" style="width: 16%; background-color: var(--contrast-6);"></div>
+            </div>
+            <div layout-cluster="gap-0">
+                <div layout-frame="square" style="width: 16%; background-color: var(--neutral-1);"></div>
+                <div layout-frame="square" style="width: 16%; background-color: var(--neutral-2);"></div>
+                <div layout-frame="square" style="width: 16%; background-color: var(--neutral-3);"></div>
+                <div layout-frame="square" style="width: 16%; background-color: var(--neutral-4);"></div>
+                <div layout-frame="square" style="width: 16%; background-color: var(--neutral-5);"></div>
+                <div layout-frame="square" style="width: 16%; background-color: var(--neutral-6);"></div>
             </div>
         </div>
-    </fieldset>
+    </div>
 
-    <div layout-box class="bordered">
-        <div layout-stack>
-            <div>
-                <div>
-                    <label for="padding">--padding</label>
-                </div>
-                <div>
-                    <input id="padding" type="range" min="0" max="5" list="padding-markers" class="w-full"
-                        data-signals:_padding="4" data-bind:_padding>
-                    <datalist id="padding-markers">
-                        <option value="0"></option>
-                        <option value="1"></option>
-                        <option value="2"></option>
-                        <option value="3"></option>
-                        <option value="4"></option>
-                        <option value="5"></option>
-                    </datalist>
-                </div>
-            </div>
+    <div layout-stack>
+        <div layout-box layout-stack>
+            <h4 class="text-1">Padding</h4>
             <div>
                 <div>
                     <label for="sidebar-padding">--sidebar-padding</label>
                 </div>
                 <div>
-                    <input id="sidebar-padding" type="range" min="0" max="5" list="sidebar-padding-markers"
-                        class="w-full" data-signals:_sidebar-padding="4" data-bind:_sidebar-padding>
+                    <input id="sidebar-padding" type="range" min="0" max="5" list="sidebar-padding-markers" class="w-full"
+                        data-signals:_sidebar-padding="4" data-bind:_sidebar-padding>
                     <datalist id="sidebar-padding-markers">
                         <option value="0"></option>
                         <option value="1"></option>
@@ -172,12 +154,11 @@ date: 2026-07-03
                 </div>
             </div>
             <div>
-                <div layout-cluster="v-center">
-                    <input type="checkbox" id="box-padding-enabled" data-bind:_box-padding-enabled>
-                    <label for="box-padding-enabled">--box-padding</label>
+                <div>
+                    <label for="box-padding">--box-padding</label>
                 </div>
-                <div data-show="$_boxPaddingEnabled" style="display: none;">
-                    <input type="range" min="0" max="5" list="box-padding-markers" class="w-full"
+                <div>
+                    <input id="box-padding" type="range" min="0" max="5" list="box-padding-markers" class="w-full"
                         data-signals:_box-padding="4" data-bind:_box-padding>
                     <datalist id="box-padding-markers">
                         <option value="0"></option>
@@ -189,6 +170,36 @@ date: 2026-07-03
                     </datalist>
                 </div>
             </div>
+            <div>
+                <div>
+                    <label for="center-padding">--center-padding</label>
+                </div>
+                <div>
+                    <input id="center-padding" type="range" min="0" max="5" list="center-padding-markers" class="w-full"
+                        data-signals:_center-padding="4" data-bind:_center-padding>
+                    <datalist id="center-padding-markers">
+                        <option value="0"></option>
+                        <option value="1"></option>
+                        <option value="2"></option>
+                        <option value="3"></option>
+                        <option value="4"></option>
+                        <option value="5"></option>
+                    </datalist>
+                </div>
+                <div layout-center class="bg-primary">
+                    <div class="bg-contrast">Center</div>
+                </div>
+            </div>
+        </div>
+
+        <div layout-box layout-stack>
+            <h4 class="text-1">Border</h4>
+            
+        </div>
+
+        <div layout-box layout-stack>
+            <h4 class="text-1">Gap</h4>
+            
         </div>
     </div>
 </div>

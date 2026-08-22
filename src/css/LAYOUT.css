@@ -28,12 +28,12 @@
 
         /* The stack */
         [layout-stack] {
-            --gap: var(--size-3, 1rem);
-            --gradient-color: var(--background-color, contrast-color(currentcolor));
+            --internal-gap: var(--gap, var(--size-3, 1rem));
+            --internal-gradient-color: var(--gradient-color, var(--background-color, contrast-color(currentcolor)));
 
             display: flex;
             flex-direction: column;
-            gap: var(--gap)
+            gap: var(--internal-gap)
         }
 
         [layout-stack]>* {
@@ -96,8 +96,8 @@
             pointer-events: none;
             z-index: 1;
             background: linear-gradient(to bottom,
-                    oklch(from var(--gradient-color) l c h / 80%) 0%,
-                    oklch(from var(--gradient-color) l c h / 0%) 30%,
+                    oklch(from var(--internal-gradient-color) l c h / 80%) 0%,
+                    oklch(from var(--internal-gradient-color) l c h / 0%) 30%,
                     transparent 100%);
         }
 
@@ -108,39 +108,39 @@
             pointer-events: none;
             z-index: 1;
             background: linear-gradient(to top,
-                    oklch(from var(--gradient-color) l c h / 80%) 0%,
-                    oklch(from var(--gradient-color) l c h / 0%) 30%,
+                    oklch(from var(--internal-gradient-color) l c h / 80%) 0%,
+                    oklch(from var(--internal-gradient-color) l c h / 0%) 30%,
                     transparent 100%);
         }
 
         [layout-stack~="gap-0"] {
-            --gap: 0px;
+            --internal-gap: 0px;
         }
 
         [layout-stack~="gap-1"] {
-            --gap: var(--size-1, 0.25rem);
+            --internal-gap: var(--size-1, 0.25rem);
         }
 
         [layout-stack~="gap-2"] {
-            --gap: var(--size-2, 0.5rem);
+            --internal-gap: var(--size-2, 0.5rem);
         }
 
         [layout-stack~="gap-3"] {
-            --gap: var(--size-3, 1rem);
+            --internal-gap: var(--size-3, 1rem);
         }
 
         [layout-stack~="gap-4"] {
-            --gap: var(--size-4, 1.25rem);
+            --internal-gap: var(--size-4, 1.25rem);
         }
 
         [layout-stack~="gap-5"] {
-            --gap: var(--size-5, 1.5rem);
+            --internal-gap: var(--size-5, 1.5rem);
         }
 
         /* The box */
         [layout-box] {
             --internal-box-color: var(--box-color, currentcolor);
-            --internal-box-background-color: var(--box-background-color, transparent);
+            --internal-box-background-color: var(--box-background-color, oklch(from currentcolor 98% 0 h));
             --internal-box-padding: var(--box-padding, 1rem);
             --internal-box-border-radius: var(--box-border-radius, 0);
 
@@ -160,60 +160,60 @@
 
         /* The center */
         [layout-center] {
-            --center-padding: var(--padding, 1rem);
-            --center-max-inline-size: 60ch;
+            --internal-center-padding: var(--center-padding, var(--padding, 1rem));
+            --internal-center-max-inline-size: var(--center-max-inline-size, 60ch);
 
             box-sizing: content-box;
-            padding-inline: var(--center-padding);
-            inline-size: calc(100% - (var(--center-padding) * 2));
-            max-inline-size: var(--center-max-inline-size);
+            padding-inline: var(--internal-center-padding);
+            inline-size: calc(100% - (var(--internal-center-padding) * 2));
+            max-inline-size: var(--internal-center-max-inline-size);
             margin-inline: auto;
         }
 
         [layout-center~="fit-content"] {
-            --center-max-inline-size: fit-content;
+            --internal-center-max-inline-size: fit-content;
         }
 
         [layout-center~="10ch"] {
-            --center-max-inline-size: 10ch;
+            --internal-center-max-inline-size: 10ch;
         }
 
         [layout-center~="20ch"] {
-            --center-max-inline-size: 20ch;
+            --internal-center-max-inline-size: 20ch;
         }
 
         [layout-center~="30ch"] {
-            --center-max-inline-size: 30ch;
+            --internal-center-max-inline-size: 30ch;
         }
 
         [layout-center~="40ch"] {
-            --center-max-inline-size: 40ch;
+            --internal-center-max-inline-size: 40ch;
         }
 
         [layout-center~="50ch"] {
-            --center-max-inline-size: 50ch;
+            --internal-center-max-inline-size: 50ch;
         }
 
         [layout-center~="60ch"] {
-            --center-max-inline-size: 60ch;
+            --internal-center-max-inline-size: 60ch;
         }
 
         [layout-center~="70ch"] {
-            --center-max-inline-size: 70ch;
+            --internal-center-max-inline-size: 70ch;
         }
 
         [layout-center~="80ch"] {
-            --center-max-inline-size: 80ch;
+            --internal-center-max-inline-size: 80ch;
         }
 
         /* The cluster */
         [layout-cluster] {
-            --column-gap: var(--size-3, 1rem);
-            --row-gap: var(--size-3, 1rem);
+            --internal-column-gap: var(--column-gap, var(--size-3, 1rem));
+            --internal-row-gap: var(--row-gap, var(--size-3, 1rem));
 
             display: flex;
             flex-wrap: wrap;
-            gap: var(--row-gap) var(--column-gap);
+            gap: var(--internal-row-gap) var(--internal-column-gap);
         }
 
         [layout-cluster~="h-start"] {
@@ -261,108 +261,108 @@
         }
 
         [layout-cluster~="gap-0"] {
-            --row-gap: 0px;
-            --column-gap: 0px;
+            --internal-row-gap: 0px;
+            --internal-column-gap: 0px;
         }
 
         [layout-cluster~="gap-1"] {
-            --row-gap: var(--size-1, 0.25rem);
-            --column-gap: var(--size-1, 0.25rem);
+            --internal-row-gap: var(--size-1, 0.25rem);
+            --internal-column-gap: var(--size-1, 0.25rem);
         }
 
         [layout-cluster~="gap-2"] {
-            --row-gap: var(--size-2, 0.5rem);
-            --column-gap: var(--size-2, 0.5rem);
+            --internal-row-gap: var(--size-2, 0.5rem);
+            --internal-column-gap: var(--size-2, 0.5rem);
         }
 
         [layout-cluster~="gap-3"] {
-            --row-gap: var(--size-3, 1rem);
-            --column-gap: var(--size-3, 1rem);
+            --internal-row-gap: var(--size-3, 1rem);
+            --internal-column-gap: var(--size-3, 1rem);
         }
 
         [layout-cluster~="gap-4"] {
-            --row-gap: var(--size-4, 1.25rem);
-            --column-gap: var(--size-4, 1.25rem);
+            --internal-row-gap: var(--size-4, 1.25rem);
+            --internal-column-gap: var(--size-4, 1.25rem);
         }
 
         [layout-cluster~="gap-5"] {
-            --row-gap: var(--size-5, 1.5rem);
-            --column-gap: var(--size-5, 1.5rem);
+            --internal-row-gap: var(--size-5, 1.5rem);
+            --internal-column-gap: var(--size-5, 1.5rem);
         }
 
         [layout-cluster~="gap-r-0"] {
-            --row-gap: 0px;
+            --internal-row-gap: 0px;
         }
 
         [layout-cluster~="gap-r-1"] {
-            --row-gap: var(--size-1, 0.25rem);
+            --internal-row-gap: var(--size-1, 0.25rem);
         }
 
         [layout-cluster~="gap-r-2"] {
-            --row-gap: var(--size-2, 0.5rem);
+            --internal-row-gap: var(--size-2, 0.5rem);
         }
 
         [layout-cluster~="gap-r-3"] {
-            --row-gap: var(--size-3, 1rem);
+            --internal-row-gap: var(--size-3, 1rem);
         }
 
         [layout-cluster~="gap-r-4"] {
-            --row-gap: var(--size-4, 1.25rem);
+            --internal-row-gap: var(--size-4, 1.25rem);
         }
 
         [layout-cluster~="gap-r-5"] {
-            --row-gap: var(--size-5, 1.5rem);
+            --internal-row-gap: var(--size-5, 1.5rem);
         }
 
         [layout-cluster~="gap-c-0"] {
-            --column-gap: 0px;
+            --internal-column-gap: 0px;
         }
 
         [layout-cluster~="gap-c-1"] {
-            --column-gap: var(--size-1, 0.25rem);
+            --internal-column-gap: var(--size-1, 0.25rem);
         }
 
         [layout-cluster~="gap-c-2"] {
-            --column-gap: var(--size-2, 0.5rem);
+            --internal-column-gap: var(--size-2, 0.5rem);
         }
 
         [layout-cluster~="gap-c-3"] {
-            --column-gap: var(--size-3, 1rem);
+            --internal-column-gap: var(--size-3, 1rem);
         }
 
         [layout-cluster~="gap-c-4"] {
-            --column-gap: var(--size-4, 1.25rem);
+            --internal-column-gap: var(--size-4, 1.25rem);
         }
 
         [layout-cluster~="gap-c-5"] {
-            --column-gap: var(--size-5, 1.5rem);
+            --internal-column-gap: var(--size-5, 1.5rem);
         }
 
         /* The sidebar */
         :has(> [layout-sidebar]) {
-            --sidebar-border-color: var(--border-color, currentcolor);
-            --sidebar-border-width: var(--border-width, 1px);
-            --sidebar-padding: var(--padding, 1rem);
-            --sidebar-background-color: var(--background-color, contrast-color(currentcolor));
+            --internal-sidebar-border-color: var(--sidebar-border-color, currentcolor);
+            --internal-sidebar-border-width: var(--sidebar-border-width, 1px);
+            --internal-sidebar-padding: var(--sidebar-padding, 1rem);
+            --internal-sidebar-background-color: var(--sidebar-background-color, contrast-color(currentcolor));
 
             display: flex;
             flex-wrap: wrap;
-            outline: var(--sidebar-border-width) solid var(--sidebar-border-color);
+            outline: var(--internal-sidebar-border-width) solid var(--internal-sidebar-border-color);
             min-inline-size: 320px;
         }
 
         [layout-sidebar] {
             flex: 1 1 30ch;
             min-inline-size: 0;
-            outline: var(--sidebar-border-width) solid var(--sidebar-border-color);
-            padding: var(--sidebar-padding);
-            background-color: var(--sidebar-background-color);
+            outline: var(--internal-sidebar-border-width) solid var(--internal-sidebar-border-color);
+            padding: var(--internal-sidebar-padding);
+            background-color: var(--internal-sidebar-background-color);
         }
 
         :has(> [layout-sidebar])>:not([layout-sidebar]) {
             flex: 999 1 0;
             min-inline-size: 50%;
-            padding: var(--sidebar-padding);
+            padding: var(--internal-sidebar-padding);
         }
 
         @container (max-inline-size: 60ch) {
@@ -373,192 +373,192 @@
 
         /* The switcher */
         [layout-switcher] {
-            --threshold: 60ch;
-            --row-gap: var(--size-3, 1rem);
-            --column-gap: var(--size-3, 1rem);
+            --internal-threshold: var(--threshold, 60ch);
+            --internal-row-gap: var(--row-gap, var(--size-3, 1rem));
+            --internal-column-gap: var(--column-gap, var(--size-3, 1rem));
 
             display: flex;
             flex-wrap: wrap;
-            gap: var(--row-gap) var(--column-gap);
+            gap: var(--internal-row-gap) var(--internal-column-gap);
 
             &>* {
                 flex-grow: 1;
-                flex-basis: calc((var(--threshold) - 100%) * 999);
+                flex-basis: calc((var(--internal-threshold) - 100%) * 999);
             }
         }
 
         [layout-switcher~="30ch"] {
-            --threshold: 30ch;
+            --internal-threshold: 30ch;
         }
 
         [layout-switcher~="40ch"] {
-            --threshold: 40ch;
+            --internal-threshold: 40ch;
         }
 
         [layout-switcher~="50ch"] {
-            --threshold: 50ch;
+            --internal-threshold: 50ch;
         }
 
         [layout-switcher~="60ch"] {
-            --threshold: 60ch;
+            --internal-threshold: 60ch;
         }
 
         [layout-switcher~="70ch"] {
-            --threshold: 70ch;
+            --internal-threshold: 70ch;
         }
 
         [layout-switcher~="80ch"] {
-            --threshold: 80ch;
+            --internal-threshold: 80ch;
         }
 
         [layout-switcher~="gap-0"] {
-            --row-gap: 0px;
-            --column-gap: 0px;
+            --internal-row-gap: 0px;
+            --internal-column-gap: 0px;
         }
 
         [layout-switcher~="gap-1"] {
-            --row-gap: var(--size-1, 0.25rem);
-            --column-gap: var(--size-1, 0.25rem);
+            --internal-row-gap: var(--size-1, 0.25rem);
+            --internal-column-gap: var(--size-1, 0.25rem);
         }
 
         [layout-switcher~="gap-2"] {
-            --row-gap: var(--size-2, 0.5rem);
-            --column-gap: var(--size-2, 0.5rem);
+            --internal-row-gap: var(--size-2, 0.5rem);
+            --internal-column-gap: var(--size-2, 0.5rem);
         }
 
         [layout-switcher~="gap-3"] {
-            --row-gap: var(--size-3, 1rem);
-            --column-gap: var(--size-3, 1rem);
+            --internal-row-gap: var(--size-3, 1rem);
+            --internal-column-gap: var(--size-3, 1rem);
         }
 
         [layout-switcher~="gap-4"] {
-            --row-gap: var(--size-4, 1.25rem);
-            --column-gap: var(--size-4, 1.25rem);
+            --internal-row-gap: var(--size-4, 1.25rem);
+            --internal-column-gap: var(--size-4, 1.25rem);
         }
 
         [layout-switcher~="gap-5"] {
-            --row-gap: var(--size-5, 1.5rem);
-            --column-gap: var(--size-5, 1.5rem);
+            --internal-row-gap: var(--size-5, 1.5rem);
+            --internal-column-gap: var(--size-5, 1.5rem);
         }
 
         [layout-switcher~="gap-r-0"] {
-            --row-gap: 0px;
+            --internal-row-gap: 0px;
         }
 
         [layout-switcher~="gap-r-1"] {
-            --row-gap: var(--size-1, 0.25rem);
+            --internal-row-gap: var(--size-1, 0.25rem);
         }
 
         [layout-switcher~="gap-r-2"] {
-            --row-gap: var(--size-2, 0.5rem);
+            --internal-row-gap: var(--size-2, 0.5rem);
         }
 
         [layout-switcher~="gap-r-3"] {
-            --row-gap: var(--size-3, 1rem);
+            --internal-row-gap: var(--size-3, 1rem);
         }
 
         [layout-switcher~="gap-r-4"] {
-            --row-gap: var(--size-4, 1.25rem);
+            --internal-row-gap: var(--size-4, 1.25rem);
         }
 
         [layout-switcher~="gap-r-5"] {
-            --row-gap: var(--size-5, 1.5rem);
+            --internal-row-gap: var(--size-5, 1.5rem);
         }
 
         [layout-switcher~="gap-c-0"] {
-            --column-gap: 0px;
+            --internal-column-gap: 0px;
         }
 
         [layout-switcher~="gap-c-1"] {
-            --column-gap: var(--size-1, 0.25rem);
+            --internal-column-gap: var(--size-1, 0.25rem);
         }
 
         [layout-switcher~="gap-c-2"] {
-            --column-gap: var(--size-2, 0.5rem);
+            --internal-column-gap: var(--size-2, 0.5rem);
         }
 
         [layout-switcher~="gap-c-3"] {
-            --column-gap: var(--size-3, 1rem);
+            --internal-column-gap: var(--size-3, 1rem);
         }
 
         [layout-switcher~="gap-c-4"] {
-            --column-gap: var(--size-4, 1.25rem);
+            --internal-column-gap: var(--size-4, 1.25rem);
         }
 
         [layout-switcher~="gap-c-5"] {
-            --column-gap: var(--size-5, 1.5rem);
+            --internal-column-gap: var(--size-5, 1.5rem);
         }
 
         /* The grid */
         [layout-grid] {
-            --min-inline-size: 20ch;
-            --max-cols: 100;
-            --gap: var(--size-3);
-            --w: calc((100% - var(--gap) * (var(--max-cols) - 1)) / var(--max-cols));
+            --internal-min-inline-size: var(--min-inline-size, 20ch);
+            --internal-max-cols: var(--max-cols, 100);
+            --internal-gap: var(--gap, var(--size-3, 1rem));
+            --w: calc((100% - var(--internal-gap) * (var(--internal-max-cols) - 1)) / var(--internal-max-cols));
 
             display: grid;
-            gap: var(--gap);
-            grid-template-columns: repeat(auto-fit, minmax(min(100%, max(var(--min-inline-size), var(--w))), 1fr));
+            gap: var(--internal-gap);
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, max(var(--internal-min-inline-size), var(--w))), 1fr));
         }
 
         [layout-grid~="gap-0"] {
-            --gap: 0px;
+            --internal-gap: 0px;
         }
 
         [layout-grid~="gap-1"] {
-            --gap: var(--size-1, 0.25rem);
+            --internal-gap: var(--size-1, 0.25rem);
         }
 
         [layout-grid~="gap-2"] {
-            --gap: var(--size-2, 0.5rem);
+            --internal-gap: var(--size-2, 0.5rem);
         }
 
         [layout-grid~="gap-3"] {
-            --gap: var(--size-3, 1rem);
+            --internal-gap: var(--size-3, 1rem);
         }
 
         [layout-grid~="gap-4"] {
-            --gap: var(--size-4, 1.25rem);
+            --internal-gap: var(--size-4, 1.25rem);
         }
 
         [layout-grid~="gap-5"] {
-            --gap: var(--size-5, 1.5rem);
+            --internal-gap: var(--size-5, 1.5rem);
         }
 
         [layout-grid~="w-min-10ch"] {
-            --min-inline-size: 10ch;
+            --internal-min-inline-size: 10ch;
         }
 
         [layout-grid~="w-min-20ch"] {
-            --min-inline-size: 20ch;
+            --internal-min-inline-size: 20ch;
         }
 
         [layout-grid~="w-min-30ch"] {
-            --min-inline-size: 30ch;
+            --internal-min-inline-size: 30ch;
         }
 
         [layout-grid~="w-min-40ch"] {
-            --min-inline-size: 40ch;
+            --internal-min-inline-size: 40ch;
         }
 
         [layout-grid~="w-min-50ch"] {
-            --min-inline-size: 50ch;
+            --internal-min-inline-size: 50ch;
         }
 
         [layout-grid~="max-cols-2"] {
-            --max-cols: 2;
+            --internal-max-cols: 2;
         }
 
         [layout-grid~="max-cols-3"] {
-            --max-cols: 3;
+            --internal-max-cols: 3;
         }
 
         [layout-grid~="max-cols-4"] {
-            --max-cols: 4;
+            --internal-max-cols: 4;
         }
 
         [layout-grid~="max-cols-5"] {
-            --max-cols: 5;
+            --internal-max-cols: 5;
         }
 
         /* The frame */
@@ -569,9 +569,9 @@
             --ratio-widescreen: 16/9;
             --ratio-ultrawide: 18/5;
             --ratio-golden: 1.6180/1;
-            --aspect-ratio: var(--ratio-widescreen);
+            --internal-aspect-ratio: var(--aspect-ratio, var(--ratio-widescreen));
 
-            aspect-ratio: var(--aspect-ratio);
+            aspect-ratio: var(--internal-aspect-ratio);
             overflow: hidden;
         }
 
@@ -583,95 +583,93 @@
         }
 
         [layout-frame~="ultrawide"] {
-            --aspect-ratio: var(--ratio-ultrawide);
+            --internal-aspect-ratio: var(--ratio-ultrawide);
         }
 
         [layout-frame~="widescreen"] {
-            --aspect-ratio: var(--ratio-widescreen);
+            --internal-aspect-ratio: var(--ratio-widescreen);
         }
 
         [layout-frame~="golden"] {
-            --aspect-ratio: var(--ratio-golden);
+            --internal-aspect-ratio: var(--ratio-golden);
         }
 
         [layout-frame~="landscape"] {
-            --aspect-ratio: var(--ratio-landscape);
+            --internal-aspect-ratio: var(--ratio-landscape);
         }
 
         [layout-frame~="square"] {
-            --aspect-ratio: var(--ratio-square);
+            --internal-aspect-ratio: var(--ratio-square);
         }
 
         [layout-frame~="portrait"] {
-            --aspect-ratio: var(--ratio-portrait);
+            --internal-aspect-ratio: var(--ratio-portrait);
         }
 
         /* The reel */
         [layout-reel] {
-            --item-width: 20vw;
-            --gap: var(--size-3);
-            --reel-padding: var(--size-2);
+            --internal-item-width: var(--item-width, 20vw);
+            --internal-gap: var(--gap, var(--size-3, 1rem));
 
             display: flex;
-            gap: var(--gap);
+            gap: var(--internal-gap);
             overflow-x: auto;
             -webkit-overflow-scrolling: touch;
             scroll-snap-type: x mandatory;
-            padding-block-end: var(--reel-padding);
             scrollbar-color: var(--primary-4) var(--background-color);
         }
 
         [layout-reel]>* {
             scroll-snap-align: start;
-            flex: 0 0 var(--item-width);
+            flex: 0 0 var(--internal-item-width);
         }
 
         [layout-reel~="10vw"] {
-            --item-width: 10vw;
+            --internal-item-width: 10vw;
         }
 
         [layout-reel~="20vw"] {
-            --item-width: 20vw;
+            --internal-item-width: 20vw;
         }
 
         [layout-reel~="30vw"] {
-            --item-width: 30vw;
+            --internal-item-width: 30vw;
         }
 
         [layout-reel~="40vw"] {
-            --item-width: 40vw;
+            --internal-item-width: 40vw;
         }
 
         [layout-reel~="w-full"] {
-            --item-width: 100%;
+            --internal-item-width: 100%;
         }
 
         [layout-reel~="gap-0"] {
-            --gap: 0px;
+            --internal-gap: 0px;
         }
 
         [layout-reel~="gap-1"] {
-            --gap: var(--size-1, 0.25rem);
+            --internal-gap: var(--size-1, 0.25rem);
         }
 
         [layout-reel~="gap-2"] {
-            --gap: var(--size-2, 0.5rem);
+            --internal-gap: var(--size-2, 0.5rem);
         }
 
         [layout-reel~="gap-3"] {
-            --gap: var(--size-3, 1rem);
+            --internal-gap: var(--size-3, 1rem);
         }
 
         [layout-reel~="gap-4"] {
-            --gap: var(--size-4, 1.25rem);
+            --internal-gap: var(--size-4, 1.25rem);
         }
 
         [layout-reel~="gap-5"] {
-            --gap: var(--size-5, 1.5rem);
+            --internal-gap: var(--size-5, 1.5rem);
         }
 
         [layout-reel].bordered {
-            padding-block: var(--size-3);
+            padding-block: var(--size-3, 1rem);
             border: var(--border-width, 1px) solid var(--border-color, currentcolor);
         }
 
@@ -685,23 +683,24 @@
             inset-block-start: 50%;
             inset-inline-start: 50%;
             transform: translate(-50%, -50%);
+            max-inline-size: calc(100% - (2 * var(--padding, 1rem)));
         }
 
         [layout-imposter~="contained"] {
-            --margin: var(--padding);
+            --internal-contained-margin: var(--contained-margin, var(--padding, 1rem));
 
             overflow: auto;
-            max-inline-size: calc(100% - (var(--margin) * 2));
-            max-block-size: calc(100% - (var(--margin) * 2));
+            max-inline-size: calc(100% - (var(--internal-contained-margin) * 2));
+            max-block-size: calc(100% - (var(--internal-contained-margin) * 2));
         }
 
         /* The icon */
         :has(> [layout-icon]) {
-            --gap: var(--size-3);
+            --internal-gap: var(--gap, var(--size-3, 0.5rem));
 
             display: inline-flex;
             align-items: center;
-            gap: var(--gap);
+            gap: var(--internal-gap);
             line-height: 1.0;
         }
 
@@ -716,27 +715,27 @@
         }
 
         :has(> [layout-icon~="gap-0"]) {
-            --gap: 0px;
+            --internal-gap: 0px;
         }
 
         :has(> [layout-icon~="gap-1"]) {
-            --gap: var(--size-1);
+            --internal-gap: var(--size-1);
         }
 
         :has(> [layout-icon~="gap-2"]) {
-            --gap: var(--size-2);
+            --internal-gap: var(--size-2);
         }
 
         :has(> [layout-icon~="gap-3"]) {
-            --gap: var(--size-3);
+            --internal-gap: var(--size-3);
         }
 
         :has(> [layout-icon~="gap-4"]) {
-            --gap: var(--size-4);
+            --internal-gap: var(--size-4);
         }
 
         :has(> [layout-icon~="gap-5"]) {
-            --gap: var(--size-5);
+            --internal-gap: var(--size-5);
         }
 
         /* The container */
