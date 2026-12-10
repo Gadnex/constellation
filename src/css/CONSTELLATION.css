@@ -609,13 +609,15 @@
                 text-decoration: none;
                 display: block;
                 color: var(--color);
+                padding-inline: var(--size-3);
+                border-radius: var(--size-2);
 
                 &[aria-current="page"] {
-                    background-color: var(--primary-3);
+                    background-color: var(--neutral-3);
                 }
 
                 &:hover {
-                    background-color: var(--primary-4);
+                    background-color: var(--primary-3);
                 }
             }
         }
