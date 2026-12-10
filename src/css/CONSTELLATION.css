@@ -558,13 +558,15 @@
         }
 
         details {
+            border-radius: var(--size-2);
+            
             summary {
                 cursor: pointer;
                 padding: var(--size-1) var(--size-2);
             }
 
             summary~* {
-                padding-inline-start: var(--size-4);
+                padding-inline: var(--size-3);
             }
 
             :focus,
@@ -572,7 +574,6 @@
                 outline: var(--outline-width) solid var(--primary-4);
                 border-radius: var(--size-1);
             }
-
         }
 
         dialog {
