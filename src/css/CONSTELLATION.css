@@ -94,7 +94,7 @@
         /* Global variables */
         --background-color: var(--neutral-1);
         --color: var(--neutral-6);
-        --border-color: var(--neutral-4);
+        --border-color: var(--neutral-3);
         --border-width: 1px;
         --outline-width: 2px;
         --padding: var(--size-4);
@@ -161,27 +161,27 @@
     }
 
     .primary {
-        --border-color: var(--primary-4);
+        --border-color: var(--primary-3);
         --box-color: var(--primary-6);
         --box-background-color: var(--primary-2);
     }
 
     .secondary {
-        --border-color: var(--secondary-4);
+        --border-color: var(--secondary-3);
         --box-color: var(--secondary-6);
         --box-background-color: var(--secondary-2);
         --glow-color: var(--secondary-4);
     }
 
     .tertiary {
-        --border-color: var(--tertiary-4);
+        --border-color: var(--tertiary-3);
         --box-color: var(--tertiary-6);
         --box-background-color: var(--tertiary-2);
         --glow-color: var(--tertiary-4);
     }
 
     .contrast {
-        --border-color: var(--contrast-4);
+        --border-color: var(--contrast-3);
         --box-color: var(--contrast-6);
         --box-background-color: var(--contrast-2);
         --glow-color: var(--contrast-4);
