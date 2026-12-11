@@ -1,0 +1,39 @@
+---
+title: The fullscreen
+pageOrder: 1
+---
+<p>
+    The fullscreen is a layout component that did not originate from the book
+    <a href="https://every-layout.dev/" target="_blank">Every Layout</a>.
+    It is designed for setting up the HTML page with settings required for web applications
+    rather than websites. The default layout styles applied by Constellation CSS do not
+    stray far from the browser's default agent styles.
+</p>
+<p>
+    The fullscreen layout does the following:
+<ul>
+    <li>Removes the body margins</li>
+    <li>Turn the body element into a CSS flexbox</li>
+    <li>Sets the minimum body height to 100dvh to make the body fullscreen</li>
+    <li>
+        If the body element has a <strong>main</strong> element or a <strong>layout-sidebar</strong> element, they get
+        a flex-grow of 1. This makes them grow to take up all the available
+    </li>
+</ul>
+</p>
+<p>
+    The fullscreen is applied by setting the <kbd>layout-fullscreen</kbd> attribute on an HTML <strong>body</strong>
+    element.
+</p>
+<pre layout-box><code>&lt;body layout-fullscreen&gt;
+    &lt;header&gt;
+        Only occopies the space it needs at the top
+    &lt;/header&gt;
+    &lt;main&gt;
+        Grows to take up all available vertical space on the page
+    &lt;/main&gt;
+    &lt;footer&gt;
+        Only occopies the space it needs at the bottom
+    &lt;/footer&gt;
+&lt;/body&gt;
+</code></pre>
