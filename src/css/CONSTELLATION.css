@@ -4,6 +4,7 @@
  */
 @layer reset {
     :where(:root) {
+
         *,
         *::before,
         *::after {
@@ -559,7 +560,7 @@
 
         details {
             border-radius: var(--size-2);
-            
+
             summary {
                 cursor: pointer;
                 padding: var(--size-1) var(--size-2);
@@ -600,7 +601,7 @@
 
         ol,
         ul {
-            margin-inline-start: var(--padding);
+            margin-inline-start: calc(var(--padding) * 2);
         }
 
         menu {
